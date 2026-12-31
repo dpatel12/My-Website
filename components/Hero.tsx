@@ -60,7 +60,7 @@ const Hero = () => {
 
             </div>
             <div className="flex gap-4"> 
-              <Link href="/DanyaalPatelJune25Resume.pdf" passHref>
+              <Link href="/DanyaalPatelDec26Resume.pdf" passHref>
                   <MagicButton
                     title="View My Resume"
                     icon={<IoPersonOutline/>}  
