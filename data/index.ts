@@ -138,6 +138,17 @@ export const testimonials = [
 
 export const companies = [
   {
+    id: 15,
+    name: "Laprea Education",
+    img: "/laprea-education.png",
+    lightLogoBackground: true,
+  },
+  {
+    id: 16,
+    name: "Kordova Tek",
+    img: "/kordova-tek.svg",
+  },
+  {
     id: 1,
     name: "apple",
     img: "/applereal.svg"
@@ -211,6 +222,38 @@ export const companies = [
 ];
 
 export const workExperience = [
+  {
+    id: 17,
+    title: "Account Manager",
+    company: "Laprea Education",
+    desc: [
+      "Managed a multi-state territory across the Northwestern U.S., owning the full sales cycle from prospecting and qualification through discovery, product demonstrations, proposals, negotiation, and closing.",
+      "Carried a $1M annual revenue quota, developing net-new and existing district accounts while managing pipeline, forecasting, and territory strategy across the K–5 education market.",
+      "Generated and qualified new sales opportunities through targeted prospecting and account research, managing activity in HubSpot while building relationships with district administrators, principals, and educators.",
+      "Developed account growth strategies focused on retention, upselling, and cross-selling, while collaborating with Marketing, Customer Success, and Operations to advance opportunities and strengthen customer relationships."
+    ],
+    className: "md:col-span-2",
+    thumbnail: "/laprea-education.png",
+    wideLogo: true,
+    lightLogoBackground: true,
+    date: "2026-04 - Present",
+    categories: ["business-tech"]
+  },
+  {
+    id: 18,
+    title: "Account Executive",
+    company: "Kordova Tek",
+    desc: [
+      "Closed 140+ net-new deals across Canada and the United States, generating $310K+ ARR from logistics SMB accounts while consistently meeting or exceeding monthly quota through setting, demos, negotiation, and closing.",
+      "Delivered 20+ SaaS demos weekly, translating APIs, integrations, and workflow automation into operational value across dispatch, billing, and payroll for business and technical stakeholders.",
+      "Acted as the technical bridge between customers and engineering, converting feature requests and edge cases into actionable improvements that accelerated deal closure and improved retention."
+    ],
+    className: "md:col-span-2",
+    thumbnail: "/kordova-tek.svg",
+    wideLogo: true,
+    date: "2025-05 - 2026-04",
+    categories: ["business-tech"]
+  },
   {
     id: 1,
     title: "Associate Software Developer",

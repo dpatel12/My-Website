@@ -5,12 +5,17 @@ import { FaLaptopCode, FaBriefcase, FaFootballBall, FaUserFriends } from "react-
 
 const Experience = () => {
 
-  const [selectedCategory, setSelectedCategory] = useState<Category>("software");
+  const [selectedCategory, setSelectedCategory] = useState<Category>("all");
 
   type Category = "all" | "software" | "business-tech" | "customerservice" | "sports" // Add more as needed
 
   const handleFilterClick = (category: Category) => {
     setSelectedCategory(category);
+  };
+
+  const getEndDate = (date: string) => {
+    const [start, end] = date.split(" - ");
+    return end === "Present" ? Number.MAX_SAFE_INTEGER : new Date(end || start).getTime();
   };
 
   const filteredWorkExperience = workExperience
@@ -19,11 +24,7 @@ const Experience = () => {
       ? !job.excludeFromAll
       : job.categories.includes(selectedCategory)
   )
-  .sort((a, b) => {
-    const aEndDate = new Date(a.date.split(" - ")[1] || a.date.split(" - ")[0]); // Extracts the end date
-    const bEndDate = new Date(b.date.split(" - ")[1] || b.date.split(" - ")[0]); // Extracts the end date
-    return bEndDate.getTime() - aEndDate.getTime(); // Sort by end date, most recent first
-  });
+  .sort((a, b) => getEndDate(b.date) - getEndDate(a.date));
 
 
   return (
@@ -104,8 +105,8 @@ const Experience = () => {
               <div className="flex lg:flex-row flex-col lg:items-center p-3 py-6 md:p-5 lg:p-10 gap-2">
                 <img
                   src={card.thumbnail}
-                  alt={card.thumbnail}
-                  className="lg:w-32 md:w-20 w-16"
+                  alt={`${card.company} logo`}
+                  className={`${card.wideLogo ? "w-32 md:w-40" : "lg:w-32 md:w-20 w-16"} shrink-0 object-contain ${card.lightLogoBackground ? "bg-white rounded-md p-2" : ""}`}
                 />
                 <div className="lg:ms-5">
                   <h1 className="text-start text-xl md:text-2xl font-bold select-text">
