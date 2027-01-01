@@ -12,6 +12,8 @@ interface TestimonialItem {
 
 interface LogoItem {
   img: string;
+  name: string;
+  lightLogoBackground?: boolean;
 }
 
 type InfiniteMovingCardsProps = {
@@ -146,8 +148,11 @@ export const InfiniteMovingCards = ({
                 <div className="flex justify-center items-center h-full">
                   <img
                     src={item.img}
-                    alt="Company Logo"
-                    className="h-full w-full object-contain"
+                    alt={`${item.name} logo`}
+                    className={cn(
+                      "h-full w-full object-contain",
+                      item.lightLogoBackground && "bg-white rounded-md p-2"
+                    )}
                   />
                 </div>
               )
